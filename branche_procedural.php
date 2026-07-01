@@ -46,3 +46,37 @@ function rechercheCategorieParCle(array $categories, string $key, string $value)
     }
     return null;
 }
+
+
+function ajouterProduit(array &$categories): void {
+
+    $code = saisieChaine("Entrez le code de la catégorie : ");
+
+    $index = rechercheCategorieParCle($categories, "code", $code);
+
+    if ($index === null) {
+        echo "Catégorie introuvable\n";
+        return;
+    }
+
+    // saisie du produit
+        $nom = saisieChaine("Nom produit : ");
+        $reference = saisieChaine("Référence : ");
+        $prix = (int) saisieChaine("Prix : ");
+        $quantite = (int) saisieChaine("Quantité : ");
+
+    // création produit
+        $produit = [
+            "nom" => $nom,
+            "reference" => $reference,
+            "prix" => $prix,
+            "quantite" => $quantite
+        ];
+
+    // ajout dans la bonne catégorie
+        $categories[$index]["produits"][] = $produit;
+
+        echo "Produit ajouté avec succès\n";
+    }
+    
+    ajouterProduit($categories);
