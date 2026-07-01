@@ -80,3 +80,94 @@ function ajouterProduit(array &$categories): void {
     }
     
     ajouterProduit($categories);
+
+
+
+    function ajouterCategorieAvecProduits(array &$categories): void {
+
+    // CATÉGORIE
+
+    $code = saisieChaine("Code catégorie : ");
+    $indexCode = rechercheCategorieParCle($categories, "code", $code);
+
+    if ($indexCode !== null) {
+        echo "Code déjà utilisé\n";
+        return;
+    }
+
+    if (!champObligatoire($code, "Code obligatoire")) {
+        return;
+    }
+
+    $nom = saisieChaine("Nom catégorie : ");
+    $indexNom = rechercheCategorieParCle($categories, "nom", $nom);
+
+    if ($indexNom !== null) {
+        echo "Nom déjà utilisé\n";
+        return;
+    }
+
+    if (!champObligatoire($nom, "Nom obligatoire")) {
+        return;
+    }
+
+    //  PRODUITS 
+
+    $produits = [];
+
+    do {
+
+        $nomProduit = saisieChaine("Nom produit : ");
+        if (!champObligatoire($nomProduit, "Nom produit obligatoire")) {
+            continue;
+        }
+
+        $reference = saisieChaine("Référence : ");
+
+        // validation référence unique d
+        $refExiste = false;
+        foreach ($produits as $p) {
+            if ($p["reference"] === $reference) {
+                $refExiste = true;
+                break;
+            }
+        }
+
+        if ($refExiste) {
+            echo "Référence déjà utilisée\n";
+            continue;
+        }
+
+        if (!champObligatoire($reference, "Référence obligatoire")) {
+            continue;
+        }
+
+        $prix = (int) saisieChaine("Prix : ");
+        $quantite = (int) saisieChaine("Quantité : ");
+
+        if ($prix <= 0 || $quantite <= 0) {
+            echo "Prix et quantité doivent être > 0\n";
+            continue;
+        }
+
+        $produits[] = [
+            "nom" => $nomProduit,
+            "reference" => $reference,
+            "prix" => $prix,
+            "quantite" => $quantite
+        ];
+
+        $choix = strtolower(saisieChaine("Ajouter un autre produit ? (oui/non) "));
+
+    } while ($choix === "oui");
+
+    //  AJOUT FINAL 
+
+    $categories[] = [
+        "code" => $code,
+        "nom" => $nom,
+        "produits" => $produits
+    ];
+
+    echo "Catégorie ajoutée avec succès\n";
+}
